@@ -1,0 +1,443 @@
+/**
+ * style.css
+ * Global Design Tokens, Reset, Layout & Theme
+ * ออกแบบ Mobile-First Responsive UI ตามภาพ Mockup และ Design.md
+ */
+
+:root {
+  /* โทนสีตามภาพ Mockup */
+  --color-primary: #ff6e2a;           /* สีส้มสดใสตามรูป */
+  --color-primary-hover: #f05a14;
+  --color-primary-soft: #fff2eb;     /* พื้นหลังไอคอนสีพีช/ส้มอ่อน */
+  --color-primary-border: #ff7a30;   /* ส้มขอบการ์ดที่เลือก */
+  --color-primary-gradient: linear-gradient(135deg, #ff7626 0%, #ff5722 100%);
+  
+  /* สีสถานะตามภาพ Mockup */
+  --status-success-text: #15803d;    /* สีเขียวเข้มข้อความ */
+  --status-success-bg: #dcfce7;      /* พื้นหลังเขียวอ่อน */
+  --status-warning-text: #b45309;    /* สีส้มอมน้ำตาลข้อความ */
+  --status-warning-bg: #fef3c7;      /* พื้นหลังเหลือง/ส้มอ่อน */
+
+  /* สีพื้นหลังและตัวอักษร */
+  --bg-outer: #f6f2ea;               /* พื้นหลังนอกกรอบมือถือ */
+  --bg-app: #fbf9f5;                 /* พื้นหลังภายในแอปสีครีมสว่าง */
+  --bg-card: #ffffff;                /* สีพื้นหลังการ์ดขาว */
+  --border-card: #f1ece4;            /* เส้นขอบการ์ด */
+  --border-input: #eae5dd;           /* เส้นขอบ Input และ Dropdown */
+  --border-dashed: #d6d0c7;          /* เส้นประสำหรับอัปโหลดรูป */
+  
+  --text-main: #1e293b;              /* ตัวอักษรหลัก สีเทาดำเข้ม */
+  --text-muted: #64748b;             /* ตัวอักษรรอง */
+  --text-light: #94a3b8;             /* ตัวอักษรสีเทาอ่อน/placeholder */
+
+  /* รูปร่างและเงาตาม Mockup */
+  --radius-card: 22px;               /* ขอบมนการ์ดตามรูป */
+  --radius-control: 14px;            /* ขอบมนปุ่มและ input */
+  --radius-pill: 999px;              /* ขอบมนทรงแคปซูล */
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.025);
+  --shadow-btn: 0 8px 24px rgba(255, 110, 42, 0.32);
+
+  --font-base: -apple-system, BlinkMacSystemFont, "Sarabun", "Prompt", "Segoe UI", Roboto, sans-serif;
+  --app-max-width: 414px;
+}
+
+/* Reset พื้นฐาน */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-outer);
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 16px 0;
+}
+
+/* Mobile Frame Container (จำลองสัดส่วน iPhone ตามรูป) */
+.app-container {
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: calc(100vh - 32px);
+  background-color: var(--bg-app);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 44px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.12), 0 0 0 10px #1e293b;
+  border: 4px solid #334155;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+  }
+  .app-container {
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* iPhone Status Bar Mockup ด้านบน */
+.phone-status-bar {
+  height: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--bg-app);
+  user-select: none;
+}
+
+.status-time {
+  letter-spacing: -0.2px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+/* Navigation Bar ด้านบน */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px 12px;
+  background-color: var(--bg-app);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: #f3efe9;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.nav-btn:hover {
+  background-color: #eae4dc;
+}
+
+.nav-btn:active {
+  transform: scale(0.94);
+}
+
+.notif-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+.nav-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+/* Main Content Wrapper */
+.app-main {
+  flex: 1;
+  padding: 0 16px 85px; /* เว้นด้านล่างสำหรับ Bottom Pill Nav */
+  overflow-y: auto;
+}
+
+/* Tab Views */
+.tab-view {
+  display: none;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.tab-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom Bar (Home Indicator Mockup) */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background-color: #cbd5e1;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 70;
+}
+
+/* Floating Bottom Navigation Bar (สลับหน้าจออย่างสะดวก รวดเร็ว) */
+.floating-bottom-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--app-max-width) - 40px);
+  max-width: 360px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 236, 228, 0.9);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  z-index: 65;
+}
+
+.floating-nav-item {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.floating-nav-item.active {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.floating-nav-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Slide Drawer (เมนูสไลด์ออก) */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 80;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-overlay.open {
+  display: flex;
+  opacity: 1;
+}
+
+.drawer-content {
+  background: #ffffff;
+  width: 290px;
+  height: 100%;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drawer-overlay.open .drawer-content {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.drawer-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.drawer-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: #fbf9f5;
+  border: 1px solid var(--border-card);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.drawer-item:hover, .drawer-item.active {
+  background-color: var(--color-primary-soft);
+  border-color: #ffd8c4;
+  color: var(--color-primary);
+}
+
+/* Modal Dialog */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 95;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: #ffffff;
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--radius-card);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-card);
+  display: flex;
+  justify-content: flex-end;
+  background-color: #fbf9f5;
+}
+
+/* Toast Notification */
+.toast-container {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--app-max-width) - 36px);
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: #1e293b;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-warning {
+  background: #854d0e;
+}
+
+.toast-success {
+  background: #15803d;
+}
+
+.toast-info {
+  background: #0369a1;
+}
